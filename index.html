@@ -297,7 +297,7 @@ footer .rights{margin:1rem 0 0}
      shows a form that collects nothing.
    ===================================================================== */
 var PUBLIC_FORM_URL = "";
-var ACTIONS_ENDPOINT = "";
+var ACTIONS_ENDPOINT = "https://script.google.com/macros/s/AKfycbyD776dQXnE_elttxhc5xDkWWScNqzrrwMMLjDyBiBS7udGZHwwGChSxWXY717Wkybw/exec";
 
 var COPY = {
   en: {
@@ -533,17 +533,14 @@ form.addEventListener("submit", function (e) {
 
   fetch(ACTIONS_ENDPOINT, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
     body: JSON.stringify({
-      action: "submitInquiry",
-      args: {
-        name: name, email: email, company: company,
-        offerUsd: offer === "invalid" ? null : offer,
-        message: message, consent: true, lang: lang,
-        website: document.getElementById("f-website").value,
-        submissionId: submissionId,
-        elapsedMs: Date.now() - formStartedAt
-      }
+      name: name, email: email, company: company,
+      offerUsd: offer === "invalid" ? null : offer,
+      message: message, consent: true, lang: lang,
+      website: document.getElementById("f-website").value,
+      submissionId: submissionId,
+      elapsedMs: Date.now() - formStartedAt
     })
   }).then(function (res) {
     return res.json().catch(function () { return null; }).then(function (data) {
